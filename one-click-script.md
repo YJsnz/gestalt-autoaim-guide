@@ -1,10 +1,10 @@
-﻿# 脚本整理
+﻿# 启动脚本
 
 **每次启动都要在powershell里复制很多东西，很麻烦哈，这里就推荐写一个一键脚本**
 
 **这个不复杂，我就直接用gpt给大家生成了相应的步骤，大家看一下就好，当然我上传的代码也有相应的部分，只是需要大家再改一改相应的路径吧**
 
-## 1. 脚本的作用
+### 1. 脚本的作用
 一键启动脚本会自动完成：
 
 ```text
@@ -28,7 +28,7 @@
 vcpkg 目录：D:\GestaltVision\vcpkg
 ```
 ---
-## 2. 准备端口探测脚本
+### 2. 准备端口探测脚本
 确认项目中存在：
 ```text
 tools\ws_port_probe.py
@@ -61,7 +61,7 @@ Set-Location 'D:\GestaltVision\sp_vision_25_gestalt_system_bridge'
 .\.venv\Scripts\python.exe -m pip install websockets==16.1
 ```
 ---
-## 3. 创建 PowerShell 启动脚本
+### 3. 创建 PowerShell 启动脚本
 在项目根目录新建：
 
 ```text
@@ -201,7 +201,7 @@ finally {
 }
 ```
 ---
-## 4. 修改路径
+### 4. 修改路径
 
 打开 `run-infantry-outpost.ps1`，把：
 
@@ -223,7 +223,7 @@ finally {
 这两个路径通常只需要设置一次。
 
 ---
-## 5. 创建双击启动文件
+### 5. 创建双击启动文件
 在项目根目录新建：
 ```text
 start-infantry-outpost.bat
@@ -239,7 +239,7 @@ pause
 `pause` 会在执行结束或发生错误时保留窗口，便于查看日志。
 
 ---
-## 6. 检查文件结构
+### 6. 检查文件结构
 最终应当包含：
 
 ```text
@@ -258,7 +258,7 @@ D:\GestaltVision\sp_vision_25_gestalt_system_bridge
       └─ python.exe
 ```
 ---
-## 7. 一键启动
+### 7. 一键启动
 
 双击：
 
